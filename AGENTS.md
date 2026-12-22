@@ -48,6 +48,7 @@ X12_SHOTS=/tmp/shots dotnet test X12Explorer.slnx    # also saves pictures of th
     instance's key, so one instance gives the same stand-in for the same value in every file. The `Pass` class
     tracks where in a file it is (the transaction, the HL level, whether the last NM1 was a person).
   - `DeidentifyCommand.cs`: `--deidentify INPUT OUTPUT`, for a file or a folder.
+  - `Desktop/DesktopEntry.cs`: the Linux desktop entry `install-desktop` writes (tested in `DesktopEntryTests`).
 - `src/X12Explorer.Mcp/`: the MCP server, on the official C# SDK (`ModelContextProtocol.Core`), with no Avalonia.
   - `X12Server.cs`: the server's instructions and options. `McpCommandLine` parses `--mcp [--root FOLDER]` and
     serves on the streams it is given (stdio from `Program.Main`, pipes in the tests).
@@ -65,6 +66,8 @@ X12_SHOTS=/tmp/shots dotnet test X12Explorer.slnx    # also saves pictures of th
   - `TransactionPage.cs`: one tab. It holds the file name, the transaction choice, the "One segment per line"
     tick box, the three boxes with splitters, and the element strip.
   - `Look.cs`: colours, the monospace font, and the text-size limits.
+  - `Program.cs`: `--version`, `install-desktop`/`uninstall-desktop` (Linux), `--deidentify` and `--mcp`, else the window.
+  - `Assets/`: the app icon and `make-icons.sh`.
 - `tests/X12Explorer.Tests/`: xUnit v3.
   - `ParserTests` covers delimiters, splitting, transactions, views and elements.
   - `WindowTests` drives the window on Avalonia.Headless.
@@ -108,6 +111,16 @@ X12_SHOTS=/tmp/shots dotnet test X12Explorer.slnx    # also saves pictures of th
   with a test and a row in the README's table if it's a new kind.
 - **No real files in the repository.** Real X12 files carry personal health information. Samples must use made-up
   names, member IDs and amounts.
+- **The icon** is drawn in `src/X12Explorer/Assets/AppIcon.svg` (and `AppIcon-small.svg`, on a pixel grid for 16
+  to 24 px). `Assets/make-icons.sh` renders them into `AppIcon.ico` (the .exe's `ApplicationIcon`, and the window's
+  `Icon`), `AppIcon.png` (embedded, for `install-desktop`) and `AppIcon.icns`; commit what it writes. A new window
+  needs the same `Icon` as `MainWindow`. On macOS the build (`build.yml`, on a `macos-15` runner; the rest on Linux)
+  puts the program in `X12Explorer.app` with `AppIcon.icns` and `packaging/macos/Info.plist`, then signs the bundle
+  ad hoc. The desktop entry's `StartupWMClass` is the assembly name, `X12Explorer`: keep them the same.
+- **One self-extracting file.** Publish with `PublishSingleFile`, self-contained, and both
+  `IncludeNativeLibrariesForSelfExtract` and `IncludeAllContentForSelfExtract` (keep the second though the SDK warns).
+- **`--version` starts nothing.** It prints `X12Explorer <version>` and exits; CI runs it on the Linux x64 and macOS
+  arm64 builds. The version is in `Directory.Build.props`.
 - **`legacy/` is for reference.** Don't change it; port the behaviour into `src/` instead.
 
 ## Making a change
@@ -115,4 +128,4 @@ X12_SHOTS=/tmp/shots dotnet test X12Explorer.slnx    # also saves pictures of th
 - Run `dotnet test` after any change.
 - After a layout change, run with `X12_SHOTS` and look at the pictures. Refresh `Screenshots/` when they change.
 - Pushes to the default branch (`master`) publish builds to the rolling `latest` release; a `v*` tag makes a proper
-  release.
+  release, whose notes start with `packaging/release-install.md` (keep it in step with the README's Download section).

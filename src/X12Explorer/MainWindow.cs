@@ -4,6 +4,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Platform;
 using Avalonia.Platform.Storage;
 using X12Explorer.Core;
 
@@ -41,6 +42,7 @@ public sealed class MainWindow : Window
     public MainWindow(string? open = null)
     {
         Title = "X12 Explorer";
+        Icon = new WindowIcon(AssetLoader.Open(new Uri("avares://X12Explorer/Assets/AppIcon.ico")));
         Width = 1180;
         Height = 780;
         MinWidth = 640;

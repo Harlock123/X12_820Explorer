@@ -12,8 +12,25 @@ and is now written in C# with [Avalonia](https://avaloniaui.net/).
 ## Download
 
 Builds for Windows, macOS and Linux (Intel/AMD and ARM) are on the
-[releases page](https://github.com/Harlock123/X12_820Explorer/releases). Each is a single self-contained program:
-unzip or untar it and run `X12Explorer` (`X12Explorer.exe` on Windows). Nothing else needs installing.
+[releases page](https://github.com/Harlock123/X12_820Explorer/releases). Each is a single self-contained program
+with its own icon; nothing else needs installing.
+
+- **Windows** (`win-x64`, `win-arm64`, `win-x86`): unzip and run `X12Explorer.exe`.
+- **macOS** (`osx-arm64` for Apple silicon, `osx-x64` for Intel): untar and open `X12Explorer.app` (drag it to
+  Applications if you like). It isn't signed with an Apple developer ID, so the first time macOS won't open it:
+  choose **Done**, then open **System Settings › Privacy & Security**, scroll down to the note about X12Explorer
+  and click **Open Anyway** (and **Open Anyway** again, with your password). After that it opens like any other
+  app. If macOS says instead that it "is damaged and can't be opened", it isn't: in Terminal, in the folder the app
+  is in, clear the download mark once, then open it:
+  ```bash
+  xattr -dr com.apple.quarantine X12Explorer.app
+  ```
+  The program itself is `X12Explorer.app/Contents/MacOS/X12Explorer`, for `--mcp` and `--deidentify`.
+- **Linux** (`linux-x64`, `linux-arm64`, `linux-arm`): untar and run `./X12Explorer`. To put it in the app
+  launcher with its icon, run `./X12Explorer install-desktop` once (`uninstall-desktop` takes it out; after
+  moving the program, install again).
+
+`X12Explorer --version` prints the version.
 
 ## What it reads
 
@@ -320,6 +337,8 @@ dotnet test X12Explorer.slnx
 - `tests/X12Explorer.Tests`: xUnit tests for the reader, the de-identifier, the MCP server (through an MCP client) and, headless, the
   window. Set `X12_SHOTS` to a folder to
   save pictures of the window; the screenshots here come from them.
+- `src/X12Explorer/Assets`: the app icon (`AppIcon.svg`, `AppIcon-small.svg`) and `make-icons.sh`, which renders
+  it; `packaging/macos/Info.plist` describes the macOS app bundle.
 - `legacy/`: the original Windows Forms program (VB.NET, .NET Framework 4.8), for reference.
 
 ## Licence

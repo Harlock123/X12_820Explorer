@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- X12 Explorer's icon: an X12 file's segments, each on a line of its own (an ID, then its elements), under a
+       magnifying glass, on the dark panel the AVA apps share.
+       The source of AppIcon.ico, AppIcon.png and AppIcon.icns: run make-icons.sh after changing it.
+       AppIcon-small.svg is the same picture with fewer lines, for 24 px and under. -->
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24283b"/>
+      <stop offset="1" stop-color="#16161e"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3e8fb"/>
+      <stop offset="1" stop-color="#b9c3e8"/>
+    </linearGradient>
+    <radialGradient id="glass" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#7aa2f7" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3d59a1" stop-opacity="0.25"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#panel)"/>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="51.5" fill="none" stroke="#7aa2f7" stroke-opacity="0.55" stroke-width="5"/>
+
+  <!-- the file: a page with a folded corner -->
+  <path d="M44 36 H150 L190 76 V214 Q190 222 182 222 H52 Q44 222 44 214 Z" fill="url(#page)"/>
+  <path d="M150 36 V68 Q150 76 158 76 H190 Z" fill="#8c97c4"/>
+
+  <!-- segments: an ID (coloured) then its elements, one per line -->
+  <g stroke-linecap="round" stroke-width="14">
+    <path d="M64 68 H90" stroke="#bb9af7"/>   <path d="M106 68 H130" stroke="#565f89"/>
+    <path d="M64 100 H82" stroke="#7aa2f7"/>  <path d="M98 100 H170" stroke="#565f89"/>
+    <path d="M64 132 H90" stroke="#9ece6a"/>  <path d="M106 132 H150" stroke="#565f89"/>
+    <path d="M64 164 H82" stroke="#e0af68"/>  <path d="M98 164 H124" stroke="#565f89"/>
+    <path d="M64 196 H90" stroke="#bb9af7"/>  <path d="M106 196 H120" stroke="#565f89"/>
+  </g>
+
+  <!-- the magnifying glass -->
+  <path d="M198 196 L230 228" stroke="#1a1b26" stroke-width="30" stroke-linecap="round"/>
+  <path d="M198 196 L228 226" stroke="#e0af68" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="168" cy="166" r="44" fill="url(#glass)" stroke="#1a1b26" stroke-width="22"/>
+  <circle cx="168" cy="166" r="44" fill="none" stroke="#c0caf5" stroke-width="12"/>
+</svg>
